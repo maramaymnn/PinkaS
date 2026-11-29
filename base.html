@@ -1,31 +1,34 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}PinkaStudio{% endblock %}</title>
+  <title>PinkaStudio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
-  {% block extra_css %}{% endblock %}
+  <link rel="stylesheet" href="./base.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="{% url 'store:home' %}">PinkaStudio</a>
+      <a class="brand" href="./index.html">PinkaStudio</a>
       <nav class="site-nav">
-        <a href="{% url 'store:home' %}">Collection</a>
-        <a href="{% url 'store:cart_detail' %}">Bag ({{ cart_count|default:0 }})</a>
-        <a href="{% url 'admin:index' %}">Admin</a>
+        <a href="./home.html">Collection</a>
+        <a href="./cart_detail.html">Bag (0)</a>
+        <a href="./checkout.html">Checkout</a>
       </nav>
     </div>
   </header>
 
-  {% block content %}{% endblock %}
+  <main class="container">
+    <h1>PinkaStudio Atelier</h1>
+    <h2>Chosen by those who know the difference</h2>
+    <p>Tailored coats, patterned sets, and rich everyday layers crafted for quiet confidence across every season.</p>
+    <a href="./home.html">Shop collection</a>
+  </main>
 </body>
 </html>
