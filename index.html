@@ -1,58 +1,83 @@
-{% extends "base.html" %}
-{% load static %}
-
-{% block title %}PinkaStudio — Luxury Collection{% endblock %}
-
-{% block extra_css %}
-  <link rel="stylesheet" href="{% static 'css/store.css' %}" />
-{% endblock %}
-
-{% block content %}
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">PinkaStudio Atelier</span>
-    <h1>Chosen by those who know the difference</h1>
-    <p class="hero-copy">
-      Tailored coats, patterned sets, and rich everyday layers crafted for quiet confidence across every season.
-    </p>
-    <a class="btn-primary" href="#collection">Shop collection</a>
-  </div>
-</section>
-
-<section id="collection" class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>Current pieces</h2>
-      <span class="collection-count">{{ products|length }} pieces</span>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PinkaStudio — Luxury Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./store.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./index.html">PinkaStudio</a>
+      <nav class="site-nav">
+        <a href="./index.html">Collection</a>
+        <a href="./cart_detail.html">Bag (0)</a>
+        <a href="./checkout.html">Checkout</a>
+      </nav>
     </div>
+  </header>
 
-    {% if products %}
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">PinkaStudio Atelier</span>
+      <h1>Chosen by those who know the difference</h1>
+      <p class="hero-copy">
+        Tailored coats, patterned sets, and rich everyday layers crafted for quiet confidence across every season.
+      </p>
+      <a class="btn-primary" href="#collection">Shop collection</a>
+    </div>
+  </section>
+
+  <section id="collection" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Current pieces</h2>
+        <span class="collection-count">3 pieces</span>
+      </div>
+
       <div class="products-grid">
-        {% for product in products %}
-          <article class="product-card">
-            <a class="product-media-link" href="{% url 'store:product_detail' product.slug %}">
-              {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" />
-              {% endif %}
-            </a>
-            <div class="product-body">
-              <div class="product-meta">
-                <a class="product-title" href="{% url 'store:product_detail' product.slug %}">{{ product.name }}</a>
-                <span class="product-price">{{ product.price }}</span>
-              </div>
-              {% if product.subtitle %}
-                <p class="product-subtitle">{{ product.subtitle }}</p>
-              {% endif %}
+        <article class="product-card">
+          <a class="product-media-link" href="./product_detail.html"></a>
+          <div class="product-body">
+            <div class="product-meta">
+              <a class="product-title" href="./product_detail.html">Tailored Wool Coat</a>
+              <span class="product-price">$240</span>
             </div>
-          </article>
-        {% endfor %}
+            <p class="product-subtitle">Structured silhouette for cool evenings.</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a class="product-media-link" href="./product_detail.html"></a>
+          <div class="product-body">
+            <div class="product-meta">
+              <a class="product-title" href="./product_detail.html">Patterned Silk Set</a>
+              <span class="product-price">$185</span>
+            </div>
+            <p class="product-subtitle">Fluid drape with subtle contrast trim.</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a class="product-media-link" href="./product_detail.html"></a>
+          <div class="product-body">
+            <div class="product-meta">
+              <a class="product-title" href="./product_detail.html">Cashmere Everyday Layer</a>
+              <span class="product-price">$160</span>
+            </div>
+            <p class="product-subtitle">Soft knit designed for daily wear.</p>
+          </div>
+        </article>
       </div>
-    {% else %}
-      <div class="empty-state">
-        <h3>No pieces available yet</h3>
-        <p>New pieces will arrive shortly in the collection.</p>
-      </div>
-    {% endif %}
-  </div>
-</section>
-{% endblock %}
+    </div>
+  </section>
+</body>
+</html>
